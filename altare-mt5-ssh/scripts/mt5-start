@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+MT5_EXE="/home/trader/.mt5/drive_c/Program Files/MetaTrader 5/terminal64.exe"
+PREFIX="/home/trader/.mt5"
+
+if [[ ! -f "$MT5_EXE" ]]; then
+  echo "ERROR: MT5 terminal not found: $MT5_EXE"
+  exit 1
+fi
+if pgrep -u trader -f '[t]erminal64.exe' >/dev/null 2>&1; then
+  echo "MT5 is already running."
+  pgrep -a -u trader -f '[t]erminal64.exe' || true
+  exit 0
+fi
+if ! pgrep -u trader -f 'Xvfb :99' >/dev/null 2>&1; then
+  nohup Xvfb :99 -screen 0 1280x800x24 -nolisten tcp \
+    >/home/trader/mt5-xvfb.log 2>&1 </dev/null &
+  sleep 2
+fi
+export HOME=/home/trader DISPLAY=:99 WINEPREFIX="$PREFIX" WINEDEBUG=-all
+cd /home/trader
+nohup wine "$MT5_EXE" >/home/trader/mt5-headless.log 2>&1 </dev/null &
+sleep 4
+if pgrep -u trader -f '[t]erminal64.exe' >/dev/null 2>&1; then
+  echo "MT5 start requested; terminal process detected."
+  pgrep -a -u trader -f '[t]erminal64.exe' || true
+else
+  echo "MT5 did not remain running."
+  tail -60 /home/trader/mt5-headless.log 2>/dev/null || true
+  exit 2
+fi

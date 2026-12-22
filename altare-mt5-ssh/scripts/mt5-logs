@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+echo "=== MT5 LAUNCH LOG ==="
+tail -80 /home/trader/mt5-headless.log 2>/dev/null || echo "No headless launch log yet."
+echo
+echo "=== LATEST MT5 LOG FILES ==="
+find /home/trader/.mt5 -type f \( -path '*/logs/*' -o -path '*/MQL5/Logs/*' \) \
+  -name '*.log' -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -5 | cut -d' ' -f2- |
+  while IFS= read -r f; do echo "--- $f"; tail -40 "$f"; done

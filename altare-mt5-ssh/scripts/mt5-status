@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+echo "=== MT5 ==="
+if pgrep -u trader -f '[t]erminal64.exe' >/dev/null 2>&1; then
+  pgrep -a -u trader -f '[t]erminal64.exe'
+else
+  echo "MT5 is not running."
+fi
+echo "=== WINE SERVER ==="
+pgrep -a -u trader -f '[w]ineserver' || true
+echo "=== DATA FOLDER ==="
+du -sh /home/trader/.mt5 2>/dev/null || true
+echo "=== DISK ==="
+df -h /home/trader/.mt5 2>/dev/null || df -h /

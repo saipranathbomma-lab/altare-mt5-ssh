@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+if pgrep -u trader -f '[t]erminal64.exe' >/dev/null 2>&1; then
+  pkill -TERM -u trader -f '[t]erminal64.exe' || true
+  sleep 3
+fi
+if pgrep -u trader -f '[t]erminal64.exe' >/dev/null 2>&1; then
+  echo "MT5 is still running."
+  pgrep -a -u trader -f '[t]erminal64.exe' || true
+  exit 1
+fi
+echo "MT5 terminal process stopped."
