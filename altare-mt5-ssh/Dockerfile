@@ -8,7 +8,7 @@ RUN apt-get update \
  && mv /usr/local/bin/entrypoint.sh /usr/local/bin/mt5-entrypoint-original.sh
 
 COPY entrypoint-ssh.sh /usr/local/bin/entrypoint.sh
-COPY scripts/mt5-start scripts/mt5-stop scripts/mt5-status scripts/mt5-logs /usr/local/bin/
+COPY altare-mt5-ssh/scripts/mt5-start altare-mt5-ssh/scripts/mt5-stop altare-mt5-ssh/scripts/mt5-status altare-mt5-ssh/scripts/mt5-logs /usr/local/bin/
 
 RUN chmod 0755 /usr/local/bin/entrypoint.sh \
  /usr/local/bin/mt5-start /usr/local/bin/mt5-stop \
